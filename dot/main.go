@@ -28,11 +28,19 @@ func main() {
 	fmt.Println("The total length of the weights: ", len(weights))
 	//Forward Passes through the whole layer
 	outputs := make([]float64, len(weights))
+	activatedOutputs := make([]float64, len(weights))
+
 	for i, neutronWeights := range weights{
 		outputs[i] = dot(x, neutronWeights)+biases[i]
+		activatedOutputs[i] = relu(outputs[i])
 	}
 	fmt.Println("Layer outputs (before activation): ")
 	for i, out := range outputs {
+		fmt.Printf("  neuron%d_output = %.4f\n", i+1, out)
+	}
+
+	fmt.Println("Layer outputs (after activation): ")
+	for i, out := range activatedOutputs {
 		fmt.Printf("  neuron%d_output = %.4f\n", i+1, out)
 	}
 
